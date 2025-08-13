@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reproductor MP4</title>
+    <link rel="stylesheet" href="../static/css/mp4.css">
+    <link rel="stylesheet" href="../static/ico/font-awesome/css/font-awesome.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="bubbles" id="bubbles"></div>
+    <div class="container">
+        <h1>Videos Disponibles</h1>
+        
+        <div class="grid" id="videoGrid">
+            <!-- Video 1 -->
+            <div class="video-card" onclick="openVideoPlayer('../static/mp4/video1.mp4', 'Video 1')">
+                <div class="video-thumbnail">
+                    <video src="../static/mp4/video1.mp4" preload="metadata"></video>
+                    <div class="play-overlay">
+                        <i class="fa fa-play"></i>
+                    </div>
+                </div>
+                <div class="video-info">
+                    <h3>Video 1</h3>
+                </div>
+            </div>
+            
+            <!-- Video 2 -->
+            <div class="video-card" onclick="openVideoPlayer('../static/mp4/video2.mp4', 'Video 2')">
+                <div class="video-thumbnail">
+                    <video src="../static/mp4/video1.mp4" preload="metadata"></video>
+                    <div class="play-overlay">
+                        <i class="fa fa-play"></i>
+                    </div>
+                </div>
+                <div class="video-info">
+                    <h3>Video 2</h3>
+                </div>
+            </div>
+            
+            <!-- Video 3 -->
+            <div class="video-card" onclick="openVideoPlayer('../static/mp4/video3.mp4', 'Video 3')">
+                <div class="video-thumbnail">
+                    <video src="../static/mp4/video3.mp4" preload="metadata"></video>
+                    <div class="play-overlay">
+                        <i class="fa fa-play"></i>
+                    </div>
+                </div>
+                <div class="video-info">
+                    <h3>Video 3</h3>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Reproductor -->
+        <div id="video-player">
+            <button class="close-btn" onclick="closeVideoPlayer()">
+                <i class="fa fa-times"></i>
+            </button>
+            <video id="video" controls></video>
+            <div class="player-controls">
+                <button id="prevBtn" title="Anterior">
+                    <i class="fa fa-step-backward"></i>
+                </button>
+                <button id="rewindBtn" title="Retroceder 10s">
+                    <i class="fa fa-backward"></i>
+                </button>
+                <button id="playPauseBtn" title="Reproducir/Pausa">
+                    <i class="fa fa-play"></i>
+                </button>
+                <button id="forwardBtn" title="Adelantar 10s">
+                    <i class="fa fa-forward"></i>
+                </button>
+                <button id="nextBtn" title="Siguiente">
+                    <i class="fa fa-step-forward"></i>
+                </button>
+                <button id="shuffleBtn" title="Modo aleatorio">
+                    <i class="fa fa-random"></i>
+                </button>
+                <button id="repeatBtn" title="Modo repetir">
+                    <i class="fa fa-repeat"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <script>
+const bubbles = document.getElementById('bubbles');
+for(let i=0; i<18; i++) {
+  const b = document.createElement('div');
+  b.className = 'bubble';
+  b.style.left = Math.random()*100 + 'vw';
+  b.style.width = b.style.height = (Math.random()*40+30) + 'px';
+  b.style.animationDuration = (Math.random()*4+6) + 's';
+  b.style.opacity = Math.random()*0.3+0.2;
+  b.style.animationDelay = (Math.random()*8) + 's';
+  bubbles.appendChild(b);
+}
+</script>
+
+    <script src="../static/scripts/mp4.js">
+    </script>
+</body>
+</html>

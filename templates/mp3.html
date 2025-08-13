@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Reproductor de música JavaScript</title>
+  <link rel="stylesheet" href="../static/css/mp3.css" />
+  <!-- FONTAWESOME -->
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.3/css/all.css" crossorigin="anonymous">
+</head>
+<body>
+  <div class="bubbles" id="bubbles"></div>
+  <div class="mp3-container">
+    <audio id="player" ontimeupdate="updateProgress();">
+      <source id="source"> 
+      Audio no soportado 
+    </audio>
+    <div id="controls">
+      <div class="timer" id="timer">&nbsp;</div>
+      <div class="volumen">
+        Vol: 
+        <i class="fas fa-volume-down"></i> 
+        <input type="range" name="volumen" id="volumen" min="0" max="1" step="0.01" value="0.75"> 
+        <i class="fas fa-volume-up"></i>
+      </div>
+      <div class="player-buttons">
+        <i class="fas fa-backward fa-5x" onclick="prevMusic();"></i>
+        <i class="far fa-play-circle fa-5x" onclick="togglePlay();" id="iconPlay"></i> 
+        <i class="fas fa-forward fa-5x" onclick="nextMusic();"></i>
+      </div>
+      <br>
+      <span id="currentPlay"></span><br>
+      <progress id="progress" value="0" max="100"></progress>
+      <h3>Música</h3>
+      <div id="playList"></div>
+    </div>
+  </div>
+  <script>
+const bubbles = document.getElementById('bubbles');
+for(let i=0; i<18; i++) {
+  const b = document.createElement('div');
+  b.className = 'bubble';
+  b.style.left = Math.random()*100 + 'vw';
+  b.style.width = b.style.height = (Math.random()*40+30) + 'px';
+  b.style.animationDuration = (Math.random()*4+6) + 's';
+  b.style.opacity = Math.random()*0.3+0.2;
+  b.style.animationDelay = (Math.random()*8) + 's';
+  bubbles.appendChild(b);
+}
+</script>
+  <script src="../static/scripts/mp3.js"></script>
+</body>
+</html>
